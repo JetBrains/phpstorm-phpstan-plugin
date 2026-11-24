@@ -23,15 +23,14 @@
     <orderEntry type="module" module-name="intellij.platform.util.ui" scope="TEST" />
     <orderEntry type="module" module-name="intellij.platform.execution" scope="TEST" />
     <orderEntry type="module" module-name="intellij.phpstan" scope="TEST" />
-    <orderEntry type="module" module-name="intellij.php.backend.tests" scope="TEST" />
-    <orderEntry type="module" module-name="intellij.php.frontback.impl.tests" scope="TEST" />
     <orderEntry type="module" module-name="intellij.platform.monolith.main" scope="RUNTIME" />
     <orderEntry type="module" module-name="intellij.platform.testFramework.junit5" scope="TEST" />
     <orderEntry type="module" module-name="intellij.platform.testFramework.junit5.codeInsight" scope="TEST" />
     <orderEntry type="module" module-name="intellij.libraries.junit6" scope="TEST" />
     <orderEntry type="module" module-name="intellij.libraries.junit6.params" scope="TEST" />
     <orderEntry type="module" module-name="intellij.libraries.assertj.core" scope="TEST" />
-    <orderEntry type="module" module-name="intellij.phpstan.tests" scope="TEST" />
+    <orderEntry type="module" module-name="intellij.php.backend.testFramework" scope="TEST" />
+    <orderEntry type="module" module-name="intellij.phpstan.testFramework" scope="TEST" />
   </component>
   <component name="TestModuleProperties" production-module="intellij.phpstan" />
 </module>
