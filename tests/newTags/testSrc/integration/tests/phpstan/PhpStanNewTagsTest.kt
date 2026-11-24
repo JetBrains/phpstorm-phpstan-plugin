@@ -10,7 +10,7 @@ import com.jetbrains.php.fixtures.PhpTestDataLayout
 import com.jetbrains.php.fixtures.phpProjectFixture
 import com.jetbrains.php.lang.psi.elements.impl.ArrayCreationExpressionImpl
 import com.jetbrains.php.lang.psi.elements.impl.ForeachImpl
-import com.jetbrains.php.phpstan.lang.documentation.parser.PhpStanDocParserTest
+import com.jetbrains.php.phpstan.lang.documentation.parser.PhpStanDocParserTestUtil
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -33,7 +33,7 @@ class PhpStanNewTagsTest {
     private val projectFixture = phpProjectFixture()
   }
 
-  private val php by phpCodeInsightFixture(projectFixture, PhpTestDataLayout("newTags").withHome(PhpStanDocParserTest.TEST_DATA_HOME))
+  private val php by phpCodeInsightFixture(projectFixture, PhpTestDataLayout("newTags").withHome(PhpStanDocParserTestUtil.TEST_DATA_HOME))
 
   @TempDir
   private lateinit var phpstanFolder: Path

@@ -11,11 +11,9 @@ import static com.jetbrains.php.lang.parser.PhpFileSetParserTestFixture.phpFileS
 
 @TestApplication
 public class PhpStanDocParserTest {
-  public static final String TEST_DATA_HOME = "/phpstorm/phpstan/testData/";
-
   private static final TestFixture<Project> projectFixture = projectFixture();
 
-  private final TestFixture<PhpFileSetParserTestFixture> parser = phpFileSetParserFixture(projectFixture, TEST_DATA_HOME + "parser");
+  private final TestFixture<PhpFileSetParserTestFixture> parser = phpFileSetParserFixture(projectFixture, PhpStanDocParserTestUtil.TEST_DATA_HOME + "parser");
 
   @Test
   public void test$DocTags() {

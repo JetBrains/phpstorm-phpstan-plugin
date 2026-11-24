@@ -9,7 +9,7 @@ import com.intellij.util.CollectConsumer;
 import com.jetbrains.php.fixtures.PhpCodeInsightTestFixture;
 import com.jetbrains.php.fixtures.PhpTestDataLayout;
 import com.jetbrains.php.lang.documentation.PhpDocumentationProvider;
-import com.jetbrains.php.phpstan.lang.documentation.parser.PhpStanDocParserTest;
+import com.jetbrains.php.phpstan.lang.documentation.parser.PhpStanDocParserTestUtil;
 import org.junit.jupiter.api.Test;
 
 import static com.jetbrains.php.fixtures.PhpCodeInsightTestFixture.phpCodeInsightFixture;
@@ -20,7 +20,7 @@ public class PhpStanDocumentationProviderTest {
   private static final TestFixture<Project> projectFixture = phpProjectFixture();
   private final TestFixture<PhpCodeInsightTestFixture> php = phpCodeInsightFixture(
     projectFixture,
-    new PhpTestDataLayout("codeInsight/documentationProvider").withHome(PhpStanDocParserTest.TEST_DATA_HOME).withExtensions("php", "html")
+    new PhpTestDataLayout("codeInsight/documentationProvider").withHome(PhpStanDocParserTestUtil.TEST_DATA_HOME).withExtensions("php", "html")
   );
 
   public void doTestRenderedDoc() {

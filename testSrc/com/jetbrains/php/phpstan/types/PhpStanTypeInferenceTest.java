@@ -6,7 +6,7 @@ import com.intellij.testFramework.junit5.fixture.TestFixture;
 import com.jetbrains.php.codeInsight.PhpTypeInferenceTestFixture;
 import com.jetbrains.php.config.PhpLanguageLevel;
 import com.jetbrains.php.fixtures.PhpTestDataLayout;
-import com.jetbrains.php.phpstan.lang.documentation.parser.PhpStanDocParserTest;
+import com.jetbrains.php.phpstan.lang.documentation.parser.PhpStanDocParserTestUtil;
 import org.junit.jupiter.api.Test;
 
 import static com.jetbrains.php.codeInsight.PhpTypeInferenceTestFixture.phpTypeInferenceFixture;
@@ -17,7 +17,7 @@ import static com.jetbrains.php.fixtures.PhpTestFixtures.phpProjectFixture;
 public class PhpStanTypeInferenceTest {
   private static final TestFixture<Project> projectFixture = phpProjectFixture();
   private final TestFixture<PhpTypeInferenceTestFixture> php =
-    phpTypeInferenceFixture(projectFixture, new PhpTestDataLayout("codeInsight/typeInference").withHome(PhpStanDocParserTest.TEST_DATA_HOME));
+    phpTypeInferenceFixture(projectFixture, new PhpTestDataLayout("codeInsight/typeInference").withHome(PhpStanDocParserTestUtil.TEST_DATA_HOME));
 
   @Test
   public void testDocTags() {
