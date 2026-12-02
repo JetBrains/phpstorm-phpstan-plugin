@@ -1,0 +1,93 @@
+c:com.jetbrains.php.tools.quality.phpstan.PhpStanBlackList
+- com.jetbrains.php.tools.quality.QualityToolBlackList
+- <init>():V
+- s:getInstance(com.intellij.openapi.project.Project):com.jetbrains.php.tools.quality.phpstan.PhpStanBlackList
+c:com.jetbrains.php.tools.quality.phpstan.PhpStanConfiguration
+- com.jetbrains.php.tools.quality.QualityToolConfiguration
+- <init>():V
+- clone():com.jetbrains.php.tools.quality.phpstan.PhpStanConfiguration
+- clone(com.jetbrains.php.tools.quality.phpstan.PhpStanConfiguration):com.jetbrains.php.tools.quality.phpstan.PhpStanConfiguration
+- compareTo(com.jetbrains.php.tools.quality.QualityToolConfiguration):I
+- getId():java.lang.String
+- getInterpreterId():java.lang.String
+- getMaxMessagesPerFile():I
+- getSerializedToolPath():java.lang.String
+- getTimeout():I
+- getToolPath():java.lang.String
+- getVersion():com.intellij.openapi.util.Version
+- setSerializedToolPath(java.lang.String):V
+- setTimeout(I):V
+- setToolPath(java.lang.String):V
+- setVersion(com.intellij.openapi.util.Version):V
+c:com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurationBaseManager
+- com.jetbrains.php.tools.quality.QualityToolConfigurationBaseManager
+- sf:PHP_STAN:java.lang.String
+- <init>():V
+- p:getConfigurationRootName():java.lang.String
+- p:getOldStyleToolPathName():java.lang.String
+- p:getQualityToolType():com.jetbrains.php.tools.quality.QualityToolType
+- p:loadLocal(org.jdom.Element):com.jetbrains.php.tools.quality.phpstan.PhpStanConfiguration
+c:com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurationManager
+- com.jetbrains.php.tools.quality.QualityToolConfigurationManager
+- sf:DEFAULT_MAX_MESSAGES_PER_FILE:I
+- <init>(com.intellij.openapi.project.Project):V
+- s:getInstance(com.intellij.openapi.project.Project):com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurationManager
+a:com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurationProvider
+- com.jetbrains.php.tools.quality.QualityToolConfigurationProvider
+- <init>():V
+- s:getInstances():com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurationProvider
+c:com.jetbrains.php.tools.quality.phpstan.PhpStanMessageProcessor
+- com.jetbrains.php.tools.quality.QualityToolXmlMessageProcessor
+- p:<init>(com.jetbrains.php.tools.quality.QualityToolAnnotatorInfo):V
+- p:<init>(com.jetbrains.php.tools.quality.QualityToolAnnotatorInfo,java.lang.String):V
+- getMessageEnd(java.lang.String):I
+- p:getMessagePrefix():java.lang.String
+- getMessageStart(java.lang.String):I
+- p:getQualityToolType():com.jetbrains.php.tools.quality.phpstan.PhpStanQualityToolType
+- p:processMessage(java.lang.String):V
+- p:severityToDisplayLevel(com.jetbrains.php.tools.quality.QualityToolMessage$Severity):com.intellij.codeHighlighting.HighlightDisplayLevel
+- p:show(java.lang.String):Z
+c:com.jetbrains.php.tools.quality.phpstan.PhpStanOptionsConfiguration
+- com.jetbrains.php.tools.quality.QualityToolsOptionsConfiguration
+- com.intellij.openapi.components.PersistentStateComponent
+- <init>():V
+- getAutoload():java.lang.String
+- getConfig():java.lang.String
+- s:getInstance(com.intellij.openapi.project.Project):com.jetbrains.php.tools.quality.phpstan.PhpStanOptionsConfiguration
+- getLevel():I
+- getMemoryLimit():java.lang.String
+- getState():com.jetbrains.php.tools.quality.phpstan.PhpStanOptionsConfiguration
+- isEditorMode():Z
+- isFullProject():Z
+- loadState(com.jetbrains.php.tools.quality.phpstan.PhpStanOptionsConfiguration):V
+- setAutoload(java.lang.String):V
+- setConfig(java.lang.String):V
+- setEditorMode(Z):V
+- setFullProject(Z):V
+- setLevel(I):V
+- setMemoryLimit(java.lang.String):V
+c:com.jetbrains.php.tools.quality.phpstan.PhpStanProjectConfiguration
+- com.jetbrains.php.tools.quality.QualityToolProjectConfiguration
+- com.intellij.openapi.components.PersistentStateComponent
+- <init>():V
+- s:getInstance(com.intellij.openapi.project.Project):com.jetbrains.php.tools.quality.phpstan.PhpStanProjectConfiguration
+- p:getQualityToolType():com.jetbrains.php.tools.quality.QualityToolType
+- getState():com.jetbrains.php.tools.quality.phpstan.PhpStanProjectConfiguration
+- loadState(com.jetbrains.php.tools.quality.phpstan.PhpStanProjectConfiguration):V
+f:com.jetbrains.php.tools.quality.phpstan.PhpStanQualityToolType
+- com.jetbrains.php.tools.quality.QualityToolType
+- sf:INSTANCE:com.jetbrains.php.tools.quality.phpstan.PhpStanQualityToolType
+- getConfigurationManager(com.intellij.openapi.project.Project):com.jetbrains.php.tools.quality.QualityToolConfigurationManager
+- getDisplayName():java.lang.String
+- getHelpTopic():java.lang.String
+- getInspectionId():java.lang.String
+- getQualityToolBlackList(com.intellij.openapi.project.Project):com.jetbrains.php.tools.quality.QualityToolBlackList
+f:com.jetbrains.php.tools.quality.phpstan.PhpStanReportParser
+- sf:Companion:com.jetbrains.php.tools.quality.phpstan.PhpStanReportParser$Companion
+- <init>():V
+- <init>(java.lang.String,java.lang.String):V
+- b:<init>(java.lang.String,java.lang.String,I,kotlin.jvm.internal.DefaultConstructorMarker):V
+- sf:matchesFile(java.lang.String,java.lang.String,java.lang.String):Z
+- parse(java.lang.CharSequence):java.util.List
+f:com.jetbrains.php.tools.quality.phpstan.PhpStanReportParser$Companion
+- f:matchesFile(java.lang.String,java.lang.String,java.lang.String):Z
