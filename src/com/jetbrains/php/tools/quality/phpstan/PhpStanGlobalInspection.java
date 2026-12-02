@@ -7,6 +7,7 @@ import com.intellij.openapi.util.NlsSafe;
 import com.intellij.util.containers.ContainerUtil;
 import com.jetbrains.php.tools.quality.ParsedProblem;
 import com.jetbrains.php.tools.quality.QualityToolValidationGlobalInspection;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NonNls;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -18,6 +19,7 @@ import java.util.Objects;
 import static com.intellij.openapi.util.text.StringUtil.isNotEmpty;
 import static com.jetbrains.php.tools.quality.QualityToolAnnotator.updateIfRemoteMappingExists;
 
+@ApiStatus.Internal
 public class PhpStanGlobalInspection extends QualityToolValidationGlobalInspection {
   public boolean FULL_PROJECT = false;
   public @NonNls String memoryLimit = "2G";

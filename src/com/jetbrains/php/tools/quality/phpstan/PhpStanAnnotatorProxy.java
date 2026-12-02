@@ -15,6 +15,7 @@ import com.jetbrains.php.tools.quality.QualityToolConfiguration;
 import com.jetbrains.php.tools.quality.QualityToolMessageProcessor;
 import com.jetbrains.php.tools.quality.QualityToolProcessCreator;
 import com.intellij.util.PathUtil;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.VisibleForTesting;
@@ -29,6 +30,7 @@ import static com.intellij.util.containers.ContainerUtil.emptyList;
 import static com.intellij.util.containers.ContainerUtil.map;
 import static java.util.Collections.singletonList;
 
+@ApiStatus.Internal
 public final class PhpStanAnnotatorProxy extends QualityToolAnnotator<PhpStanValidationInspection> {
   public static final PhpStanAnnotatorProxy INSTANCE = new PhpStanAnnotatorProxy();
   private static final Logger LOG = Logger.getInstance(PhpStanAnnotatorProxy.class);
