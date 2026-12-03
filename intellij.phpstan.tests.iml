@@ -36,6 +36,7 @@
     <orderEntry type="module" module-name="intellij.php.backend.testFramework" scope="TEST" />
     <orderEntry type="module" module-name="intellij.phpstan.testFramework" scope="TEST" />
     <orderEntry type="module" module-name="intellij.libraries.assertj.core" scope="TEST" />
+    <orderEntry type="module" module-name="intellij.php.frontback.impl.testFramework" scope="TEST" />
   </component>
   <component name="TestModuleProperties" production-module="intellij.phpstan" />
 </module>

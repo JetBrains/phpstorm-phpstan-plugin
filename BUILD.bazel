@@ -116,6 +116,7 @@ jvm_library(
         "//phpstorm/php-backend/testFramework",
         "//phpstorm/phpstan/testFramework",
         "@community//libraries/assertj-core",
+        "//phpstorm/php-frontback-impl/testFramework",
     ],
 )
 ### auto-generated section `build intellij.phpstan.tests` end
