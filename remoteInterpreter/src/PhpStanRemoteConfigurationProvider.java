@@ -8,8 +8,8 @@ import com.jetbrains.php.config.interpreters.PhpInterpreter;
 import com.jetbrains.php.config.interpreters.PhpInterpretersManagerImpl;
 import com.jetbrains.php.config.interpreters.PhpSdkAdditionalData;
 import com.jetbrains.php.remote.interpreter.PhpRemoteSdkAdditionalData;
-import com.jetbrains.php.remote.tools.quality.QualityToolByInterpreterConfigurableForm;
-import com.jetbrains.php.remote.tools.quality.QualityToolByInterpreterDialog;
+import com.jetbrains.php.tools.quality.QualityToolByInterpreterConfigurableForm;
+import com.jetbrains.php.tools.quality.QualityToolByInterpreterDialog;
 import com.jetbrains.php.tools.quality.QualityToolConfigurableForm;
 import com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurableForm;
 import com.jetbrains.php.tools.quality.phpstan.PhpStanConfiguration;
@@ -24,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 import static com.intellij.openapi.util.text.StringUtil.isNotEmpty;
-import static com.jetbrains.php.remote.tools.quality.QualityToolByInterpreterDialog.getLocalOrDefaultInterpreterConfiguration;
+import static com.jetbrains.php.tools.quality.QualityToolByInterpreterDialog.getLocalOrDefaultInterpreterConfiguration;
 import static com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurationBaseManager.PHP_STAN;
 
 public class PhpStanRemoteConfigurationProvider extends PhpStanConfigurationProvider {
