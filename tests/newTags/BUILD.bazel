@@ -16,7 +16,12 @@ jvm_library(
     ),
     associates = ["//phpstorm/phpstan"],
     visibility = ["//visibility:public"],
-    runtime_deps = ["@community//platform/main/intellij.platform.monolith.main:monolith-main"],
+    runtime_deps = [
+        # do not sort,
+        "@community//platform/main/intellij.platform.monolith.main:monolith-main",
+        "@community//xml/plugin",
+        "@community//platform/testRunner/plugin",
+    ],
     deps = [
         # do not sort,
         "//phpstorm/php-backend",
