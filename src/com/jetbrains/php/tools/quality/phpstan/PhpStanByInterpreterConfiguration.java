@@ -1,4 +1,4 @@
-package com.intellij.phpstan.remoteInterpreter;
+package com.jetbrains.php.tools.quality.phpstan;
 
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.util.NlsContexts;
@@ -8,8 +8,7 @@ import com.intellij.util.xmlb.annotations.Tag;
 import com.jetbrains.php.PhpBundle;
 import com.jetbrains.php.config.interpreters.PhpInterpretersManagerImpl;
 import com.jetbrains.php.config.interpreters.PhpSdkDependentConfiguration;
-import com.jetbrains.php.tools.quality.phpstan.PhpStanBundle;
-import com.jetbrains.php.tools.quality.phpstan.PhpStanConfiguration;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nls;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -18,7 +17,8 @@ import static com.intellij.openapi.util.text.StringUtil.isEmpty;
 import static com.jetbrains.php.tools.quality.QualityToolProjectConfiguration.DEFAULT_INTERPRETER_CONFIGURATION_ID;
 
 @Tag("phpstan_by_interpreter")
-public class PhpStanRemoteConfiguration extends PhpStanConfiguration implements PhpSdkDependentConfiguration {
+@ApiStatus.Internal
+public class PhpStanByInterpreterConfiguration extends PhpStanConfiguration implements PhpSdkDependentConfiguration {
   private String myInterpreterId;
 
   @Override
@@ -50,8 +50,8 @@ public class PhpStanRemoteConfiguration extends PhpStanConfiguration implements 
   }
 
   @Override
-  public PhpStanRemoteConfiguration clone() {
-    PhpStanRemoteConfiguration settings = new PhpStanRemoteConfiguration();
+  public PhpStanByInterpreterConfiguration clone() {
+    PhpStanByInterpreterConfiguration settings = new PhpStanByInterpreterConfiguration();
     settings.myInterpreterId = myInterpreterId;
     settings.setCreatedAsDefaultInterpreterConfiguration(this.isCreatedAsDefaultInterpreterConfiguration());
     settings.setDeletedFromTheList(this.isDeletedFromTheList());

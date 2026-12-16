@@ -33,9 +33,7 @@
     <module name="intellij.platform.webide.impl"/>
     <!-- endregion -->
   </dependencies>
-  <content namespace="jetbrains">
-    <module name="intellij.phpstan.remoteInterpreter"/>
-  </content>
+  <content namespace="jetbrains"/>
   <extensions defaultExtensionNs="com.intellij">
     <applicationService
         serviceImplementation="com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurationManager$PhpStanAppConfigurationManager"/>
@@ -71,6 +69,7 @@
     <frameworkExclusionProvider implementation="com.jetbrains.php.tools.quality.phpstan.exclusion.PhpStanExclusionProvider"/>
     <composerConfigClient implementation="com.jetbrains.php.tools.quality.phpstan.PhpStanComposerConfig"/>
     <tools.quality.type implementation="com.jetbrains.php.tools.quality.phpstan.PhpStanQualityToolType"/>
+    <tools.quality.PhpStan.PhpStanConfigurationProvider implementation="com.jetbrains.php.tools.quality.phpstan.PhpStanByInterpreterConfigurationProvider"/>
     <openSettingsProvider implementation="com.jetbrains.php.tools.quality.phpstan.PhpStanOpenSettingsProvider"/>
   </extensions>
 

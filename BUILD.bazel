@@ -22,10 +22,8 @@ jvm_library(
     visibility = ["//visibility:public"],
     runtime_deps = [
         # do not sort,
-        "@community//platform/remote-core",
         "@community//platform/forms_rt:java-guiForms-rt",
         "//webcore/impl",
-        "@community//platform/util/concurrency",
         "@community//jps/model-api:model",
         "@community//platform/execution",
         "//phpstorm:php-resources",
@@ -39,6 +37,7 @@ jvm_library(
         "@community//platform/projectModel-api:projectModel",
         "@community//platform/analysis-api:analysis",
         "@community//platform/platform-api:ide",
+        "@community//platform/remote-core",
         "@community//platform/util/jdom",
         "@community//platform/util:util-ui",
         "@community//libraries/gson",
@@ -49,6 +48,7 @@ jvm_library(
         "@community//platform/platform-util-io:ide-util-io",
         "@community//platform/ide-core",
         "@community//libraries/snakeyaml",
+        "@community//platform/util/concurrency",
     ],
 )
 ### auto-generated section `build intellij.phpstan` end
@@ -57,7 +57,6 @@ jvm_library(
 ij_plugin(
     name = "phpstan_plugin",
     descriptor_module = ":phpstan",
-    content_modules = ["//phpstorm/phpstan/remoteInterpreter"],
     visibility = ["//visibility:public"],
 )
 ### auto-generated section `plugin intellij.phpstan` end

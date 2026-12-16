@@ -1,4 +1,4 @@
-package com.intellij.phpstan.remoteInterpreter;
+package com.jetbrains.php.tools.quality.phpstan;
 
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.util.text.StringUtil;
@@ -7,16 +7,12 @@ import com.intellij.util.xmlb.XmlSerializer;
 import com.jetbrains.php.config.interpreters.PhpInterpreter;
 import com.jetbrains.php.config.interpreters.PhpInterpretersManagerImpl;
 import com.jetbrains.php.config.interpreters.PhpSdkAdditionalData;
-import com.jetbrains.php.remote.interpreter.PhpRemoteSdkAdditionalData;
+import com.intellij.remote.RemoteSdkAdditionalData;
 import com.jetbrains.php.tools.quality.QualityToolByInterpreterConfigurableForm;
 import com.jetbrains.php.tools.quality.QualityToolByInterpreterDialog;
 import com.jetbrains.php.tools.quality.QualityToolConfigurableForm;
-import com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurableForm;
-import com.jetbrains.php.tools.quality.phpstan.PhpStanConfiguration;
-import com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurationManager;
-import com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurationProvider;
-import com.jetbrains.php.tools.quality.phpstan.PhpStanQualityToolType;
 import org.jdom.Element;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NonNls;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,7 +23,8 @@ import static com.intellij.openapi.util.text.StringUtil.isNotEmpty;
 import static com.jetbrains.php.tools.quality.QualityToolByInterpreterDialog.getLocalOrDefaultInterpreterConfiguration;
 import static com.jetbrains.php.tools.quality.phpstan.PhpStanConfigurationBaseManager.PHP_STAN;
 
-public class PhpStanRemoteConfigurationProvider extends PhpStanConfigurationProvider {
+@ApiStatus.Internal
+public class PhpStanByInterpreterConfigurationProvider extends PhpStanConfigurationProvider {
 
   private static final @NonNls String PHPSTAN_BY_INTERPRETER = "phpstan_by_interpreter";
 
@@ -38,14 +35,14 @@ public class PhpStanRemoteConfigurationProvider extends PhpStanConfigurationProv
 
   @Override
   public @Nullable PhpStanConfiguration load(@NotNull Element element) {
-    return XmlSerializer.deserialize(element, PhpStanRemoteConfiguration.class);
+    return XmlSerializer.deserialize(element, PhpStanByInterpreterConfiguration.class);
   }
 
   @Override
-  public @Nullable QualityToolConfigurableForm<PhpStanRemoteConfiguration> createConfigurationForm(@NotNull Project project,
+  public @Nullable QualityToolConfigurableForm<PhpStanByInterpreterConfiguration> createConfigurationForm(@NotNull Project project,
                                                                                                    @NotNull PhpStanConfiguration settings) {
-    if (settings instanceof PhpStanRemoteConfiguration remoteConfiguration) {
-      final PhpStanConfigurableForm<PhpStanRemoteConfiguration> delegate =
+    if (settings instanceof PhpStanByInterpreterConfiguration remoteConfiguration) {
+      final PhpStanConfigurableForm<PhpStanByInterpreterConfiguration> delegate =
         new PhpStanConfigurableForm<>(project, remoteConfiguration);
       return new QualityToolByInterpreterConfigurableForm<>(project, remoteConfiguration, delegate);
     }
@@ -59,11 +56,11 @@ public class PhpStanRemoteConfigurationProvider extends PhpStanConfigurationProv
     if (dialog.showAndGet()) {
       final String id = PhpInterpretersManagerImpl.getInstance(project).findInterpreterId(dialog.getSelectedInterpreterName());
       if (isNotEmpty(id)) {
-        final PhpStanRemoteConfiguration settings = new PhpStanRemoteConfiguration();
+        final PhpStanByInterpreterConfiguration settings = new PhpStanByInterpreterConfiguration();
         settings.setInterpreterId(id);
 
         final PhpSdkAdditionalData data = PhpInterpretersManagerImpl.getInstance(project).findInterpreterDataById(id);
-        fillDefaultSettings(project, settings, PhpStanConfigurationManager.getInstance(project).getOrCreateLocalSettings(), data, data instanceof PhpRemoteSdkAdditionalData);
+        fillDefaultSettings(project, settings, PhpStanConfigurationManager.getInstance(project).getOrCreateLocalSettings(), data, data instanceof RemoteSdkAdditionalData);
 
         return settings;
       }
@@ -74,7 +71,7 @@ public class PhpStanRemoteConfigurationProvider extends PhpStanConfigurationProv
 
   @Override
   public PhpStanConfiguration createConfigurationByInterpreter(@NotNull PhpInterpreter interpreter) {
-    final PhpStanRemoteConfiguration settings = new PhpStanRemoteConfiguration();
+    final PhpStanByInterpreterConfiguration settings = new PhpStanByInterpreterConfiguration();
     settings.setInterpreterId(interpreter.getId());
     return settings;
   }
