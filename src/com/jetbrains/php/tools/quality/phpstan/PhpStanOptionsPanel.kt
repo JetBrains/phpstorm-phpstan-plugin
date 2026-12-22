@@ -22,7 +22,7 @@ class PhpStanOptionsPanel(
   project: Project,
   private val myComboBox: QualityToolConfigurationComboBox<*>,
   validate: Runnable,
-) : QualityToolsOptionsPanel(project, validate, PhpStanQualityToolType.INSTANCE) {
+) : QualityToolsOptionsPanel(project, PhpStanQualityToolType.INSTANCE) {
 
   private val myJBIntSpinner = JBIntSpinner(4, 0, 8)
   private val myMemoryLimitTextField = JBTextField()
